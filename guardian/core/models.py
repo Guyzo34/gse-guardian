@@ -40,3 +40,27 @@ class AuditResult(BaseModel):
     rule_id: str
     passed: bool
     message: str = ""
+
+
+class Confidence(str, Enum):
+    """Niveau de confiance associé à une détection de technologie."""
+
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+
+
+class Detection(BaseModel):
+    """Résultat produit par un détecteur de stack technique."""
+
+    technology: str
+    detected: bool
+    evidence: list[str] = []
+    confidence: Confidence | None = None
+
+
+class DetectionReport(BaseModel):
+    """Rapport complet de détection de stack pour un projet."""
+
+    project_path: str
+    detections: list[Detection]
