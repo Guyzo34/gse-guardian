@@ -1,0 +1,30 @@
+[project]
+name = "gse-guardian"
+version = "0.1.0"
+description = "Outil Open Source d'audit automatique d'applications avant mise en production"
+readme = "README.md"
+authors = [
+    { name = "Guy SERY", email = "gse_oms@yahoo.fr" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "typer>=0.15",
+    "rich>=13.9",
+    "pydantic>=2.10",
+]
+
+[project.scripts]
+gse = "guardian.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "guardian"
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
